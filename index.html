@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รักนะคะจากลูกสาวคนเล็ก</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+}
+
+/* พื้นหลังไล่สี */
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* หัวใจลอย */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 105, 180, 0.85);
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* หน้าแต่ละหน้า */
+.page {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* แสดงหน้า */
+.page.active {
+    display: flex;
+}
+
+/* กรอบข้อความ */
+.box {
+    background: rgba(255, 255, 255, 0.9);
+    color: #444;
+    padding: 30px 25px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* ปุ่ม + ช่องกรอก */
+input, button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+}
+
+button {
+    background-color: #ff6f91;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff4f7b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- หน้าใส่รหัส -->
+<div id="login" class="page active">
+    <div class="box">
+        <h2>Give for my mum and dad</h2>
+        <p>หนูชอบกินอะไรที่สุด</p>
+        <input type="password" id="password" placeholder="ถ้าถูกถึงจะเปิดได้">
+        <button onclick="checkPassword()">จะรู้ใจแค่ไหนไปดูกัน💕</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+</div>
+
+<!-- หน้า 1 -->
+<div id="page1" class="page">
+    <div class="box">
+        <h2>💐 แฮปปี้นิวเยียร์ค่าา</h2>
+        <p>เก่งนะเนี่ย ทายถูกด้วย</p>
+        <button onclick="nextPage(2)">หน้าถัดไป➡</button>
+    </div>
+</div>
+
+<!-- หน้า 2 -->
+<div id="page2" class="page">
+    <div class="box">
+        <h2>❤️ หนูรักพ่อกับแม่นะ</h2>
+        <p>ปีใหม่นี้ขอให้พ่อกับแม่สุขภาพร่างกายแข็งแรง มีความ สุขมากๆ เงินทองไหลมาเทมา โรคภัยไข้เจ็บที่มีอยู่ก็ขอให้ดีขึ้นทุกๆวัน ครอบครัวอยู่พร้อมหน้าพร้อมตา</p>
+        <button onclick="nextPage(3)">หน้าสุดท้ายแล้ว ➡</button>
+    </div>
+</div>
+
+<!-- หน้า 3 -->
+<div id="page3" class="page">
+    <div class="box">
+        <h2>🌷 ของรางวัลสำหรับคนที่รู้ใจหนู</h2>
+        <p>แคปหน้าจอหน้านี้เพื่อยืนยัน ส่งมาในไลน์กลุ่มแล้วรอรับรางวัลได้เลยค่ะ💖</p>
+        <button onclick="nextPage(1)">ดูอีกครั้ง 🔄</button>
+    </div>
+</div>
+
+<script>
+const correctPassword = "ชาบู"; // เปลี่ยนรหัสได้
+
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if (pass === correctPassword) {
+        showPage("page1");
+    } else {
+        document.getElementById("error").innerText = "ไม่รู้ใจเลย";
+    }
+}
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function nextPage(num) {
+    showPage("page" + num);
+}
+
+/* หัวใจลอย */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}, 300);
+</script>
+
+</body>
+</html>
